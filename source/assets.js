@@ -300,6 +300,36 @@ const emojiIcon = `
   <path d="M150 230 Q 300 180 450 230 L 450 270 Q 300 220 150 270 Z" fill="#fff"/>
   <circle cx="478" cy="285" r="28" fill="#fff"/>`;
 
+
+const calIcon = `
+  <rect x="170" y="190" width="260" height="240" rx="22" fill="#fff8ea"/>
+  <rect x="170" y="190" width="260" height="70" rx="22" fill="#d4162e"/><rect x="170" y="235" width="260" height="25" fill="#d4162e"/>
+  <rect x="215" y="160" width="20" height="60" rx="10" fill="#e8b64c"/><rect x="365" y="160" width="20" height="60" rx="10" fill="#e8b64c"/>
+  <text x="300" y="375" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="96" fill="#4a0d12">2026</text>
+  <path d="${starPath(455, 175, 24, 10)}" fill="#fff3c0"/><path d="${starPath(150, 450, 18, 7)}" fill="#fff3c0"/>`;
+const reviewIcon = `
+  <rect x="140" y="200" width="320" height="200" rx="26" fill="#fff8ea"/>
+  <path d="M220 400 L200 460 L270 400 Z" fill="#fff8ea"/>
+  ${[0,1,2,3,4].map(i => `<path d="${starPath(185 + i*57, 265, 26, 11)}" fill="${i ? '#c9c2b4' : '#e8b64c'}"/>`).join("")}
+  <rect x="180" y="315" width="240" height="14" rx="7" fill="#c9c2b4"/><rect x="180" y="345" width="170" height="14" rx="7" fill="#c9c2b4"/>`;
+const ikeaIcon = `
+  <g transform="translate(-40 0)">
+  <rect x="170" y="200" width="150" height="120" rx="20" fill="#e8b64c"/>
+  <rect x="150" y="300" width="190" height="70" rx="18" fill="#ffd45c"/>
+  <rect x="140" y="250" width="40" height="120" rx="14" fill="#c99a2e"/><rect x="310" y="250" width="40" height="120" rx="14" fill="#c99a2e"/>
+  <rect x="165" y="370" width="16" height="60" fill="#7a5410"/><rect x="310" y="370" width="16" height="60" fill="#7a5410"/></g>
+  <circle cx="390" cy="370" r="80" fill="#fff"/>
+  <path d="${starPath(390, 370, 30, 30, 5)}" fill="#1a1a1a" transform="rotate(36 390 370)"/>
+  ${[0,1,2,3,4].map(i => { const a=(i*72-90)*Math.PI/180; return `<circle cx="${390+66*Math.cos(a)}" cy="${370+66*Math.sin(a)}" r="16" fill="#1a1a1a"/>`; }).join("")}
+  <circle cx="390" cy="370" r="80" fill="none" stroke="#1a1a1a" stroke-width="5"/>
+  <text x="300" y="175" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="44" fill="#ffe7a0">?</text>`;
+const camIcon = `
+  <rect x="150" y="230" width="300" height="200" rx="28" fill="#2a2a2a" stroke="#ffe7a0" stroke-width="5"/>
+  <rect x="235" y="195" width="130" height="50" rx="12" fill="#2a2a2a" stroke="#ffe7a0" stroke-width="5"/>
+  <circle cx="300" cy="330" r="72" fill="#ffe7a0"/><circle cx="300" cy="330" r="55" fill="#1d3c78"/><circle cx="300" cy="330" r="30" fill="#0a1a3a"/>
+  <circle cx="282" cy="312" r="12" fill="#fff" opacity="0.8"/><circle cx="410" cy="265" r="12" fill="#d4162e"/>
+  <path d="${starPath(470, 190, 22, 9)}" fill="#fff3c0"/><path d="${starPath(135, 455, 16, 6)}" fill="#fff3c0"/>`;
+
 (async () => {
   await save("bg_title.png", titleBg(), W, H);
   const rounds = [
@@ -307,8 +337,9 @@ const emojiIcon = `
     ["#22468a", "#0f2552", "#040a1c", "#6fa8ff"],
     ["#178050", "#0b4a2d", "#02140c", "#7be0a5"],
     ["#14808f", "#0a4652", "#021519", "#8fe9f5"],
+    ["#7a1f5c", "#431033", "#16040f", "#ff8ad0"],
   ];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const [c, m, e, a] = rounds[i];
     await save(`bg_r${i + 1}.png`, roundBg(c, m, e, a, false), W, H);
     await save(`bg_r${i + 1}_intro.png`, roundBg(c, m, e, a, true), W, H);
@@ -322,9 +353,10 @@ const emojiIcon = `
   await save("tree.png", tree(), 640, 880);
   await save("gifts.png", gifts(), 720, 416);
   await save("holly.png", holly(), 300, 300);
-  await save("icon_r1.png", badge(crackerIcon, ["#8a1424", "#3a050c"]), 500, 500);
-  await save("icon_r2.png", badge(filmIcon, ["#22468a", "#081634"]), 500, 500);
-  await save("icon_r3.png", badge(globeIcon, ["#0f6a42", "#03200f"]), 500, 500);
-  await save("icon_r4.png", badge(emojiIcon, ["#127482", "#03252b"]), 500, 500);
+  await save("icon_r1.png", badge(calIcon, ["#8a1424", "#3a050c"]), 500, 500);
+  await save("icon_r2.png", badge(reviewIcon, ["#22468a", "#081634"]), 500, 500);
+  await save("icon_r3.png", badge(ikeaIcon, ["#0f6a42", "#03200f"]), 500, 500);
+  await save("icon_r4.png", badge(filmIcon, ["#127482", "#03252b"]), 500, 500);
+  await save("icon_r5.png", badge(camIcon, ["#7a1f5c", "#2a0618"]), 500, 500);
   console.log("assets done");
 })();
